@@ -63,7 +63,7 @@ More screenshots live in [`presentation/screenshots/`](presentation/screenshots/
 
 ## Project Status
 
-APEX is a graduation project (Menoufia University, Electronics & Communications). It is feature-complete for the classroom workflow described above and runs in production-style Docker, but a few rough edges remain that are worth flagging up front rather than hiding:
+APEX is a graduation project (Menoufia University, Electrical & Computer Engineering). It is feature-complete for the classroom workflow described above and runs in production-style Docker, but a few rough edges remain that are worth flagging up front rather than hiding:
 
 - **Auth has no rate limiting.** Bcrypt cost 10 is the only brake on credential stuffing. Front the API with a WAF / rate limiter in production.
 - **Password minimum is 6 characters.** Raise this before exposing the instance to the public internet.
