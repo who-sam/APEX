@@ -1,10 +1,12 @@
+# One grouped PR per ecosystem per month (npm majors get their own PR so a
+# breaking bump doesn't hold back routine minor/patch updates).
 version: 2
 updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 2
     groups:
       go-deps:
         patterns: ["*"]
@@ -12,27 +14,30 @@ updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 2
     groups:
-      radix:
-        patterns: ["@radix-ui/*"]
-      react:
-        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
-      dev-deps:
-        dependency-type: development
-
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
-
-  - package-ecosystem: docker
-    directory: /frontend
-    schedule:
-      interval: weekly
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      npm-major:
+        patterns: ["*"]
+        update-types: ["major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: ["/", "/frontend"]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      docker-images:
+        patterns: ["*"]
