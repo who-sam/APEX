@@ -1,24 +1,21 @@
+version: "2"
+
 run:
-  timeout: 5m
   tests: true
 
 linters:
-  disable-all: true
+  default: none
   enable:
     - govet
-    - staticcheck
+    - staticcheck # includes the former gosimple checks in v2
     - errcheck
     - ineffassign
     - unused
-    - gosimple
-
-linters-settings:
-  errcheck:
-    check-type-assertions: false
-    check-blank: false
-
-issues:
-  exclude-use-default: false
-  exclude-dirs:
-    - frontend
-    - book
+  settings:
+    errcheck:
+      check-type-assertions: false
+      check-blank: false
+  exclusions:
+    paths:
+      - frontend
+      - book

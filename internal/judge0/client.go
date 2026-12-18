@@ -84,7 +84,7 @@ func RunCode(code, language, stdin string) CodeResult {
 	if err != nil {
 		return CodeResult{StatusID: -1, Stderr: "judge0 unreachable"}
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {

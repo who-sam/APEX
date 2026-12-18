@@ -22,12 +22,10 @@ import (
 	"apex/internal/config"
 	"apex/internal/database"
 	"apex/internal/models"
-	"crypto/rand"
 	"flag"
 	"fmt"
 	"log"
 	"math"
-	"math/big"
 	"os"
 	"time"
 
@@ -40,7 +38,6 @@ const (
 	teacherEmail    = "ayman.omera@apex.test"
 	teacherName     = "Prof. Dr. Ayman El-Sayed Omera"
 	mainStudentMail = "amr.samy@apex.test"
-	inviteCodeChars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 )
 
 // ---------------------------------------------------------------------------
@@ -53,15 +50,6 @@ func hashPwd(s string) string {
 		log.Fatalf("bcrypt: %v", err)
 	}
 	return string(h)
-}
-
-func inviteCode() string {
-	code := make([]byte, 8)
-	for i := range code {
-		n, _ := rand.Int(rand.Reader, big.NewInt(int64(len(inviteCodeChars))))
-		code[i] = inviteCodeChars[n.Int64()]
-	}
-	return string(code)
 }
 
 func ptrTime(t time.Time) *time.Time { return &t }
