@@ -66,7 +66,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           # Pin Bun so CI builds stay reproducible.
-          bun-version: "1.1.38"
+          bun-version: "1.4.5"
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run build
@@ -82,6 +82,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           # Pin Bun so CI builds stay reproducible.
-          bun-version: "1.1.38"
+          bun-version: "1.4.5"
       - run: bun install --frozen-lockfile
       - run: bun run test

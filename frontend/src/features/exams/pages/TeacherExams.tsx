@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -72,20 +72,18 @@ export default function TeacherExams() {
     examDate: new Date(e.start_time || e.created_at || Date.now()),
   }));
 
-  const stats = useMemo(() => ({
+  const stats = {
     total: exams.length,
     upcoming: exams.filter((e: any) => e.derivedStatus === "upcoming").length,
     active: exams.filter((e: any) => e.derivedStatus === "active").length,
     completed: exams.filter((e: any) => e.derivedStatus === "completed").length,
     drafts: exams.filter((e: any) => e.derivedStatus === "draft").length,
-  }), [exams]);
+  };
 
-  const filtered = useMemo(() => {
-    return exams
-      .filter((e: any) => statusFilter === "all" || e.derivedStatus === statusFilter)
-      .filter((e: any) => !search || (e.title || "").toLowerCase().includes(search.toLowerCase()) || (e.class_name || "").toLowerCase().includes(search.toLowerCase()))
-      .sort((a: any, b: any) => b.examDate.getTime() - a.examDate.getTime());
-  }, [exams, statusFilter, search]);
+  const filtered = exams
+    .filter((e: any) => statusFilter === "all" || e.derivedStatus === statusFilter)
+    .filter((e: any) => !search || (e.title || "").toLowerCase().includes(search.toLowerCase()) || (e.class_name || "").toLowerCase().includes(search.toLowerCase()))
+    .sort((a: any, b: any) => b.examDate.getTime() - a.examDate.getTime());
 
   const confirmReopen = async () => {
     if (!reopenTarget || reopenMinutes <= 0) return;

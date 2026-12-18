@@ -234,7 +234,7 @@ export default function ExamBuilder() {
         // Remove existing problems (simple replace strategy)
         const existing = examData?.problems || examData?.Problems || [];
         for (const p of existing) {
-          try { await deleteProblem(p.id ?? p.ID); } catch {}
+          try { await deleteProblem(p.id ?? p.ID); } catch { /* best-effort: problem may already be gone */ }
         }
       } else {
         exam = await createExamMutation.mutateAsync({

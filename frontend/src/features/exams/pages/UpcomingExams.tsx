@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Calendar as CalendarIcon, Clock, BookOpen, ArrowRight, Search, CheckCircle2, XCircle, Filter, Lock, User, X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -75,22 +75,19 @@ export default function UpcomingExamsPage() {
     : [];
   const hasExamsOnSelectedDate = selectedDateExams.length > 0;
 
-  const stats = useMemo(() => ({
+  const stats = {
     total: exams.length,
     upcoming: exams.filter((e: any) => e.derivedStatus === "upcoming").length,
     completed: exams.filter((e: any) => e.derivedStatus === "completed").length,
     missed: exams.filter((e: any) => e.derivedStatus === "missed").length,
-  }), [exams]);
+  };
 
-  const filtered = useMemo(() => {
-    return exams
-      .filter((e: any) => statusFilter === "all" || e.derivedStatus === statusFilter)
-      .filter((e: any) => !search || e.name.toLowerCase().includes(search.toLowerCase()))
-      // When a date with exams is selected, filter list to that day
-      .filter((e: any) => !selectedDate || !hasExamsOnSelectedDate || isSameDay(e.examDate, selectedDate))
-      .sort((a: any, b: any) => a.examDate.getTime() - b.examDate.getTime());
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [exams, statusFilter, search, selectedDate, hasExamsOnSelectedDate]);
+  const filtered = exams
+    .filter((e: any) => statusFilter === "all" || e.derivedStatus === statusFilter)
+    .filter((e: any) => !search || e.name.toLowerCase().includes(search.toLowerCase()))
+    // When a date with exams is selected, filter list to that day
+    .filter((e: any) => !selectedDate || !hasExamsOnSelectedDate || isSameDay(e.examDate, selectedDate))
+    .sort((a: any, b: any) => a.examDate.getTime() - b.examDate.getTime());
 
   return (
     <div className="space-y-6">

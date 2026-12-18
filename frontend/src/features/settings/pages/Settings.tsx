@@ -249,7 +249,7 @@ export default function SettingsPage() {
                   <div className="flex gap-2 mt-1">
                     <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>Upload</Button>
                     {profilePhoto && (
-                      <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={async () => { try { await updateProfileMutation.mutateAsync({ avatar_url: "" }); toast({ title: "Photo removed" }); } catch {} }}>
+                      <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={async () => { try { await updateProfileMutation.mutateAsync({ avatar_url: "" }); toast({ title: "Photo removed" }); } catch (err) { toast({ title: "Remove failed", description: err instanceof Error ? err.message : undefined, variant: "destructive" }); } }}>
                         <Trash2 className="h-3.5 w-3.5 mr-1" /> Remove
                       </Button>
                     )}

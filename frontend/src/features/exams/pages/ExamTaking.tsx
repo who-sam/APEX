@@ -177,7 +177,7 @@ export default function ExamTaking() {
         const elapsed = Math.floor((Date.now() - new Date(sess.startedAt).getTime()) / 1000);
         return elapsed < 86400; // session exists and not ancient
       }
-    } catch {}
+    } catch { /* corrupt or inaccessible localStorage: treat as no session */ }
     return false;
   });
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -673,7 +673,7 @@ export default function ExamTaking() {
           </div>
           {(() => {
             let hasSession = false;
-            try { hasSession = !!localStorage.getItem(sessionKey); } catch {}
+            try { hasSession = !!localStorage.getItem(sessionKey); } catch { /* localStorage unavailable */ }
             return (
               <Button
                 size="lg"
